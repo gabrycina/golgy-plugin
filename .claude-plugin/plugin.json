@@ -1,13 +1,17 @@
 {
   "name": "golgy",
   "version": "0.1.0",
-  "description": "Socratic tutoring, incremental Unit -> Concept study mapping, and 3-minute daily active recall synced with Golgy (https://app.golgy.xyz).",
+  "description": "Socratic tutoring, incremental Unit -> Concept study mapping, and 3-minute daily active recall synced with Golgy.",
   "author": {
     "name": "Gabriele Cinà",
     "url": "https://golgy.xyz/about"
   },
   "homepage": "https://golgy.xyz",
   "repository": "https://github.com/gabrycina/golgy-plugin",
+  "documentationUrl": "https://github.com/gabrycina/golgy-plugin",
+  "privacyPolicyUrl": "https://golgy.xyz/privacy",
+  "supportUrl": "mailto:c.gabriele.info@gmail.com",
+  "icon": "icon.png",
   "license": "MIT",
   "keywords": ["learning", "active-recall", "spaced-repetition", "fsrs", "socratic", "concept-map", "study"]
 }
