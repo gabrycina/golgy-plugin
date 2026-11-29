@@ -11,7 +11,7 @@
   "documentationUrl": "https://github.com/gabrycina/golgy-plugin",
   "privacyPolicyUrl": "https://golgy.xyz/privacy",
   "supportUrl": "mailto:c.gabriele.info@gmail.com",
-  "icon": "icon.png",
+  "icon": ".claude-plugin/icon.png",
   "license": "MIT",
   "keywords": ["learning", "active-recall", "spaced-repetition", "fsrs", "socratic", "concept-map", "study"]
 }
