@@ -18,8 +18,8 @@ Organize any learning material into **`Study → Unit → Concept → Recall Ite
    - Call `list_studies` (and `get_study_map` if the study already exists) to see existing `planned`, `active`, and `completed` Units and covered Concepts.
 
 2. **Starting a new course, playlist, or book (Day 0):**
-   - Call `create_study` with `autoBuild: false` (instant `ready` study, zero background queue wait).
-   - Derive the high-level syllabus/table of contents (e.g. playlist video titles or chapter list) and create each upcoming milestone with `create_unit` (`status: "planned"`, optional `sourceUrl`).
+   - Derive the high-level syllabus/table of contents (e.g. playlist video titles or chapter list) and call `create_study` **once** with `autoBuild: false` and `units: [{ title, summary?, sourceUrl? }, ...]` to create the study and all planned Units atomically in a single call.
+   - Use `create_unit` later only if you want to append additional units to an existing study.
    - Do **not** populate concepts for future units yet.
 
 3. **Studying a specific Unit (lecture, chapter, article, or session):**
