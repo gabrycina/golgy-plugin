@@ -42,15 +42,16 @@ Follow Andy Matuschak's prompt-writing rules so the learner's future 3-minute PW
    - Use `create_unit` later only if you want to append additional units to an existing study.
    - Do **not** populate concepts for future units yet.
 
-3. **Studying a specific Unit (lecture, chapter, article, or session):**
-   - Walk through the core ideas of **this Unit only** Socratically (1 concise guiding question at a time, connecting to prerequisites from earlier Units).
-   - Once the learner has worked through it, silently run a **critic pass** against the Anti-Trivia Rubric above (cut any trivia, binary questions, or vague prompts).
-   - Show the learner a compact **2–5 bullet preview** of the proposed concept titles (*"Ready to save these 3 concepts to Unit 1?"*) so they can prune or adjust anything marginal in 3 seconds before saving.
-   - After confirmation (or immediately if they asked you to save directly), call `add_concept` for each concept:
+3. **Logging a finished Unit (lecture, chapter, article, or session):**
+   - **Do NOT jump straight into Socratic quizzing unasked.** When the learner says they finished a lecture/chapter, update Golgy first so their active-recall items are ready in the app.
+   - Silently run a **critic pass** against the Anti-Trivia Rubric above (2–5 load-bearing concepts max; cut any trivia, binary questions, or vague prompts).
+   - Call `add_concept` for each load-bearing concept in **this Unit only**:
      - Pass `studyId` and the Unit's `unitId` (this automatically promotes a `planned` Unit to `active`).
      - Link `prerequisiteConceptIds` to earlier concepts so there are no orphan nodes.
      - Include **2–4 active-recall items** (`recall`, `explain`, `apply`, `transfer`) with a crisp model `answer` and concrete `keyPoints`.
+   - Briefly show the 2–5 concepts you saved (so the learner can ask to tweak or drop any), where they now stand across the Units (e.g. *"Lecture 2 active with 3 concepts; Lectures 3–35 planned"*), and let them know the items are ready for 3-minute practice in Golgy Today (`https://app.golgy.xyz/today`).
 
-4. **Wrap up:**
-   - Briefly show where the learner now stands across the Units (e.g. *"Unit 1 active with 3 concepts; Units 2–12 planned"*).
-   - Let them know their new active-recall items are ready for 3-minute daily practice in the Golgy PWA (`https://app.golgy.xyz/today`).
+4. **Offer next steps (opt-in Socratic walkthrough):**
+   - After updating Golgy, propose what to do next and **wait for the learner to choose** — e.g.:
+     - *"Want to do a quick Socratic walkthrough here to stress-test these ideas, practice them in Golgy Today, or move on to the next unit?"*
+   - Only launch Socratic questions (1 concise guiding question at a time, logging mastery with `log_evidence`) if the learner opts in or explicitly asks to be quizzed/tutored right away.
