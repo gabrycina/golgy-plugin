@@ -31,6 +31,16 @@ Follow Andy Matuschak's prompt-writing rules so the learner's future 3-minute PW
      - ❌ *"What year did Watson & Crick publish DNA's structure?"* / *"In Example 2, what was the buffer pH?"*
      - ✅ *"Why does antiparallel DNA replication force lagging-strand synthesis to be discontinuous?"* (`explain`)
      - ✅ *"If a mutation weakens base-pair hydrogen bonding, what happens to DNA melting temperature Tm and why?"* (`apply`)
+5. **Visuals & Interactive Variety (Duolingo + Matuschak):**
+   - **Attach a `visual` whenever structure, geometry, molecules, pathways, or graphs make the question fairer and clearer:**
+     - Prefer clean, self-contained **inline SVG diagrams** (`visual: { kind: "svg", svg: "<svg viewBox='0 0 360 150' ...>...</svg>", caption?: "..." }`) using simple light-mode strokes (`#142338` ink, `#2160a6` blue highlight, `#1e9e6e` emerald, `#d98a1c` amber) — crisp on Retina iPhones and $0 cost.
+     - Or pass a verified HTTPS image (`visual: { kind: "image", url: "https://...", alt: "..." }`).
+   - **Mix native interactive formats across each concept's 2–4 items** instead of making every card a free-text box:
+     - `interaction: { format: "word_bank", template: "... ___ ... ___ ...", blanks: [...], bank: [...] }` — great for mechanisms & reactions (e.g. glycerol + fatty acid → ester bond + 3 waters).
+     - `interaction: { format: "match", pairs: [{ left, right }, ...] }` — great for pairing 3–4 terms/groups with roles, charges, or examples.
+     - `interaction: { format: "choice", options: [...], correctIndex: 0 }` — great for fast discrimination (*"Which molecule crosses the bilayer fastest?"*).
+     - Omit `interaction` for deep `explain` / `apply` / `transfer` free-text questions.
+   - Always write `answer` in plain, simple English (1–3 short sentences, no em dashes) so it reads like a crystal-clear explanation when revealed.
 
 ## Step-by-Step Workflow
 
