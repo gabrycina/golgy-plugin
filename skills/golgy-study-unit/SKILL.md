@@ -16,7 +16,7 @@ Organize any learning material into **`Study → Unit → Concept → Recall Ite
 
 Follow Andy Matuschak's prompt-writing rules so the learner's future 3-minute PWA reviews feel sharp and compounding — never like a chore:
 
-1. **The Load-Bearing Test (Expert Heuristic):** Only create a concept if forgetting it would break the learner's ability to understand later units, predict what happens in a new scenario, or reason like a practitioner. **Match the unit's actual density** (often 2–4 concepts for a short video or section, and 5–8+ for a dense university lecture or full chapter): never drop a load-bearing prerequisite to hit an arbitrary number, and never pad a thin unit with trivia.
+1. **The Load-Bearing Test (Expert Heuristic):** Only create a concept if forgetting it would break the learner's ability to understand later units, predict what happens in a new scenario, or reason like a practitioner. **Use no fixed concept count:** create as many concepts as the unit genuinely needs — one coherent mental model per concept, never dropping a real prerequisite and never padding with trivia.
 2. **Explicit Trivia Ban:** Never create concepts or prompts about:
    - Historical dates, biographies, or researcher names (unless the named law/mechanism itself is standard vocabulary).
    - Speaker jokes, anecdotes, or course/grading logistics.
