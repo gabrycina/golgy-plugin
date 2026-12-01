@@ -16,7 +16,7 @@ Organize any learning material into **`Study → Unit → Concept → Recall Ite
 
 Follow Andy Matuschak's prompt-writing rules so the learner's future 3-minute PWA reviews feel sharp and compounding — never like a chore:
 
-1. **The Load-Bearing Test (Expert Heuristic):** Only create a concept if forgetting it would break the learner's ability to understand later units, predict what happens in a new scenario, or reason like a practitioner. Cap at **2–5 concepts per Unit**.
+1. **The Load-Bearing Test (Expert Heuristic):** Only create a concept if forgetting it would break the learner's ability to understand later units, predict what happens in a new scenario, or reason like a practitioner. **Match the unit's actual density** (often 2–4 concepts for a short video or section, and 5–8+ for a dense university lecture or full chapter): never drop a load-bearing prerequisite to hit an arbitrary number, and never pad a thin unit with trivia.
 2. **Explicit Trivia Ban:** Never create concepts or prompts about:
    - Historical dates, biographies, or researcher names (unless the named law/mechanism itself is standard vocabulary).
    - Speaker jokes, anecdotes, or course/grading logistics.
@@ -44,12 +44,12 @@ Follow Andy Matuschak's prompt-writing rules so the learner's future 3-minute PW
 
 3. **Logging a finished Unit (lecture, chapter, article, or session):**
    - **Do NOT jump straight into Socratic quizzing unasked.** When the learner says they finished a lecture/chapter, update Golgy first so their active-recall items are ready in the app.
-   - Silently run a **critic pass** against the Anti-Trivia Rubric above (2–5 load-bearing concepts max; cut any trivia, binary questions, or vague prompts).
+   - Silently run a **critic pass** against the Anti-Trivia Rubric above (keep every genuinely load-bearing concept for this unit; cut any trivia, binary questions, or vague prompts).
    - Call `add_concept` for each load-bearing concept in **this Unit only**:
      - Pass `studyId` and the Unit's `unitId` (this automatically promotes a `planned` Unit to `active`).
      - Link `prerequisiteConceptIds` to earlier concepts so there are no orphan nodes.
      - Include **2–4 active-recall items** (`recall`, `explain`, `apply`, `transfer`) with a crisp model `answer` and concrete `keyPoints`.
-   - Briefly show the 2–5 concepts you saved (so the learner can ask to tweak or drop any), where they now stand across the Units (e.g. *"Lecture 2 active with 3 concepts; Lectures 3–35 planned"*), and let them know the items are ready for 3-minute practice in Golgy Today (`https://app.golgy.xyz/today`).
+   - Briefly show the concepts you saved (so the learner can ask to tweak or drop any), where they now stand across the Units (e.g. *"Lecture 2 active with 6 concepts; Lectures 3–35 planned"*), and let them know the items are ready for 3-minute practice in Golgy Today (`https://app.golgy.xyz/today`).
 
 4. **Offer next steps (opt-in Socratic walkthrough):**
    - After updating Golgy, propose what to do next and **wait for the learner to choose** — e.g.:
