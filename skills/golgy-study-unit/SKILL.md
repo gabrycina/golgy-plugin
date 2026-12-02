@@ -32,9 +32,14 @@ Follow Andy Matuschak's prompt-writing rules so the learner's future 3-minute PW
      - ✅ *"Why does antiparallel DNA replication force lagging-strand synthesis to be discontinuous?"* (`explain`)
      - ✅ *"If a mutation weakens base-pair hydrogen bonding, what happens to DNA melting temperature Tm and why?"* (`apply`)
 5. **Visuals & Interactive Variety (Duolingo + Matuschak):**
-   - **Attach a `visual` whenever structure, geometry, molecules, pathways, or graphs make the question fairer and clearer:**
-     - Prefer clean, self-contained **inline SVG diagrams** (`visual: { kind: "svg", svg: "<svg viewBox='0 0 360 150' ...>...</svg>", caption?: "..." }`) using simple light-mode strokes (`#142338` ink, `#2160a6` blue highlight, `#1e9e6e` emerald, `#d98a1c` amber) — crisp on Retina iPhones and $0 cost.
-     - Or pass a verified HTTPS image (`visual: { kind: "image", url: "https://...", alt: "..." }`).
+   - **Attach an inline SVG `visual` on EVERY question where reasoning depends on seeing a structure, layout, or diagram — without forcing decorative fluff on purely verbal questions:**
+     - **Chemistry & Biology:** line-angle skeletal formulas, functional groups (carboxyl, amine, phosphate, ester/amide linkages), cis vs. trans double bonds, stereocenters, hydrogen-bonding geometry, lipid bilayers, and signaling/metabolic pathways.
+     - **Chess & Board Games:** crisp 8×8 board positions or tactical motifs (pins, forks, skewers, endgame pawn structures).
+     - **Physics, Math & Engineering:** free-body force diagrams, circuits, energy/phase graphs, vectors, and geometric figures.
+     - **CS & Systems:** trees, graphs, state machines, memory/packet layouts, and distributed consensus timelines.
+     - Use clean, self-contained inline SVGs (`visual: { kind: "svg", svg: "<svg viewBox='0 0 360 150' ...>...</svg>", caption?: "..." }`) with high-contrast light-mode strokes (`#142338` ink, `#2160a6` blue highlight, `#1e9e6e` emerald, `#d98a1c` amber) — crisp on Retina iPhones and $0 cost. Or pass a verified HTTPS image (`visual: { kind: "image", url: "https://...", alt: "..." }`).
+     - **Skip `visual`** on purely conceptual/verbal prompts where a diagram would just repeat the text.
+     - **Upgrading existing cards:** use `update_concept` to add SVG diagrams or refine items in place without deleting the concept.
    - **Mix native interactive formats across each concept's 2–4 items** instead of making every card a free-text box:
      - `interaction: { format: "word_bank", template: "... ___ ... ___ ...", blanks: [...], bank: [...] }` — great for mechanisms & reactions (e.g. glycerol + fatty acid → ester bond + 3 waters).
      - `interaction: { format: "match", pairs: [{ left, right }, ...] }` — great for pairing 3–4 terms/groups with roles, charges, or examples.
