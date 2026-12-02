@@ -31,20 +31,25 @@ Follow Andy Matuschak's prompt-writing rules so the learner's future 3-minute PW
      - ❌ *"What year did Watson & Crick publish DNA's structure?"* / *"In Example 2, what was the buffer pH?"*
      - ✅ *"Why does antiparallel DNA replication force lagging-strand synthesis to be discontinuous?"* (`explain`)
      - ✅ *"If a mutation weakens base-pair hydrogen bonding, what happens to DNA melting temperature Tm and why?"* (`apply`)
-5. **Visuals & Interactive Variety (Duolingo + Matuschak):**
-   - **Attach an inline SVG `visual` on EVERY question where reasoning depends on seeing a structure, layout, or diagram — without forcing decorative fluff on purely verbal questions:**
-     - **Chemistry & Biology:** line-angle skeletal formulas, functional groups (carboxyl, amine, phosphate, ester/amide linkages), cis vs. trans double bonds, stereocenters, hydrogen-bonding geometry, lipid bilayers, and signaling/metabolic pathways.
-     - **Chess & Board Games:** crisp 8×8 board positions or tactical motifs (pins, forks, skewers, endgame pawn structures).
-     - **Physics, Math & Engineering:** free-body force diagrams, circuits, energy/phase graphs, vectors, and geometric figures.
-     - **CS & Systems:** trees, graphs, state machines, memory/packet layouts, and distributed consensus timelines.
-     - Use clean, self-contained inline SVGs (`visual: { kind: "svg", svg: "<svg viewBox='0 0 360 150' ...>...</svg>", caption?: "..." }`) with high-contrast light-mode strokes (`#142338` ink, `#2160a6` blue highlight, `#1e9e6e` emerald, `#d98a1c` amber) — crisp on Retina iPhones and $0 cost. Or pass a verified HTTPS image (`visual: { kind: "image", url: "https://...", alt: "..." }`).
-     - **Skip `visual`** on purely conceptual/verbal prompts where a diagram would just repeat the text.
-     - **Upgrading existing cards:** use `update_concept` to add SVG diagrams or refine items in place without deleting the concept.
-   - **Mix native interactive formats across each concept's 2–4 items** instead of making every card a free-text box:
-     - `interaction: { format: "word_bank", template: "... ___ ... ___ ...", blanks: [...], bank: [...] }` — great for mechanisms & reactions (e.g. glycerol + fatty acid → ester bond + 3 waters).
-     - `interaction: { format: "match", pairs: [{ left, right }, ...] }` — great for pairing 3–4 terms/groups with roles, charges, or examples.
-     - `interaction: { format: "choice", options: [...], correctIndex: 0 }` — great for fast discrimination (*"Which molecule crosses the bilayer fastest?"*).
-     - Omit `interaction` for deep `explain` / `apply` / `transfer` free-text questions.
+5. **Brilliant Visual Standard & Concept Arc Formula (Visual Warm-Up → Deep Recall):**
+   - **Follow the 50/50 Concept Arc across each concept's 3–4 items (ordered `recall` → `explain` → `apply` → `transfer`):**
+     - **Open light & visual (Item 1 `recall`, optionally Item 2):** lead with 1–2 fast tactile warm-ups (5–10s) to activate the mental image and build momentum:
+       - `interaction: { format: "tap_diagram", choices: [{ id: "A", label: "A" }, ...], correctId: "A" }` — **signature Brilliant format!** Pair with an inline SVG where each selectable region is wrapped in `<g data-choice="A">...</g>` (with a generous touch hit area) so the learner taps directly on the functional group, bond, bar, or chess square.
+       - `interaction: { format: "word_bank", template: "... ___ ... ___ ...", blanks: [...], bank: [...] }` — great for mechanisms & reactions.
+       - `interaction: { format: "match", pairs: [{ left, right }, ...] }` — great for pairing 3–4 terms/groups with roles, charges, or examples.
+       - `interaction: { format: "choice", options: [...], correctIndex: 0 }` — great for fast discrimination.
+     - **Follow with deep free-text / voice retrieval (Items 2–4 `explain`, `apply`, `transfer`):** **omit `interaction` on at least half (~50–60%) of every concept's items** (typically 2 of 3–4) so the learner is forced to retrieve and articulate causal explanations from memory (typing or dictating). Still attach a `visual` on free-text items whenever reasoning depends on seeing a structure!
+   - **Brilliant SVG Design Rules (for every inline SVG `visual`):**
+     - **1-sentence stem:** when a visual is present, keep the prompt to one crisp sentence and let the diagram carry the structure.
+     - **Blind labels when testing identification:** label parts `A`, `B`, `C`, `D` (never leak `"carboxyl"` or the answer inside SVG `<text>`).
+     - **Mobile-legible geometry:** use `viewBox="0 0 360 180"`, stroke widths `2–2.5`, crisp `13–15px` sans-serif labels, zero overlapping text, and high-contrast light-mode colors (`#142338` ink, `#2160a6` blue highlight, `#1e9e6e` emerald, `#d98a1c` amber, `#dc2626` red).
+     - **When to draw a `visual` (and when to skip):**
+       - **Chemistry & Biology:** line-angle skeletal formulas, functional groups (carboxyl, amine, phosphate, ester/amide linkages), cis vs. trans double bonds, stereocenters, hydrogen-bonding geometry, lipid bilayers, and signaling/metabolic pathways.
+       - **Chess & Board Games:** crisp 8×8 board positions or tactical motifs (pins, forks, skewers, endgame pawn structures).
+       - **Physics, Math & Engineering:** free-body force diagrams, circuits, energy/phase graphs, vectors, and geometric figures.
+       - **CS & Systems:** trees, graphs, state machines, memory/packet layouts, and distributed consensus timelines.
+       - **Skip `visual`** on purely conceptual/verbal prompts where a diagram would just repeat the text.
+     - **Upgrading existing cards:** use `update_concept` to add SVG diagrams or `tap_diagram` interactions in place without deleting the concept.
    - Always write `answer` in plain, simple English (1–3 short sentences, no em dashes) so it reads like a crystal-clear explanation when revealed.
 
 ## Step-by-Step Workflow
