@@ -17,9 +17,7 @@ Official Claude Plugin Bundle and MCP setup guide for **[Golgy](https://golgy.xy
 - **MCP Server (`golgy`):** Connects via OAuth 2.1 to `https://app.golgy.xyz/mcp` with **9 tools**:
   - **Read (3):** `list_studies`, `get_study_map`, `get_due_items`
   - **Write (6):** `create_study`, `create_unit`, `add_concept`, `update_concept`, `delete_concept`, `log_evidence`
-- **Skills (2):**
-  - `golgy-tutor` — Socratic tutoring anchored to your Golgy mastery levels (`0–5`), automatically logging observations (`log_evidence`) and capturing new concepts.
-  - `golgy-study-unit` — Maps any course, YouTube playlist, book, or paper into lightweight `planned` prerequisite units and populates concepts + FSRS active-recall items (recall, explain, apply, transfer) only for the units you actually cover.
+- **Guidance from the connector:** the tutoring, study-mapping and recall-item workflows are served by the MCP server itself (`list_studies` returns the current guide, and the `socratic_tutor` and `study_lesson` prompts point to it). There are no local skills to install or update: improvements reach every chat on its next call.
 
 ## Quick Setup
 
