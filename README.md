@@ -1,49 +1,55 @@
-# Golgy — MCP Server & Claude Plugin for Free FSRS Active Recall
+# Golgy for Claude
 
-Official Claude Plugin Bundle and MCP setup guide for **[Golgy](https://golgy.xyz)** — a free ($0/month) visual active-recall and FSRS spaced-repetition study app that connects to **Claude, Claude Code, ChatGPT, and Cursor** via a hosted Streamable HTTP MCP server (`https://app.golgy.xyz/mcp`).
+[Golgy](https://golgy.xyz) turns what you study with Claude into short daily exercises, brought back right before you forget them. It is free. This plugin adds two skills and connects Claude to your Golgy account.
 
-> Turn what you learn in AI chats into prerequisite-ordered study units and 5-minute daily FSRS active-recall practice on web and iPhone PWA — with zero manual flashcard writing and zero local plugins.
+## What's included
 
-## Remote MCP Server Details
+**Skills** (plain Markdown in [`skills/`](skills), so you can read everything Claude is told):
 
-- **Endpoint:** `https://app.golgy.xyz/mcp`
-- **Transport:** Streamable HTTP
-- **Auth:** OAuth 2.1 with Dynamic Client Registration (no API keys required)
-- **Docs:** [https://golgy.xyz/docs/mcp](https://golgy.xyz/docs/mcp) ([Markdown](https://golgy.xyz/docs/mcp.md))
-- **Pricing:** Free ($0/month) — [https://golgy.xyz/pricing](https://golgy.xyz/pricing)
+- `golgy-tutor`: tutors you one question at a time, starting from what your Golgy map says you already know.
+- `golgy-study-unit`: turns a course, playlist, book or paper into a study, and saves recall items for the part you have covered.
 
-## What's Included
+**Connector** (`golgy`, at `https://app.golgy.xyz/mcp`), with 9 tools:
 
-- **MCP Server (`golgy`):** Connects via OAuth 2.1 to `https://app.golgy.xyz/mcp` with **9 tools**:
-  - **Read (3):** `list_studies`, `get_study_map`, `get_due_items`
-  - **Write (6):** `create_study`, `create_unit`, `add_concept`, `update_concept`, `delete_concept`, `log_evidence`
-- **Guidance from the connector:** the tutoring, study-mapping and recall-item workflows are served by the MCP server itself (`list_studies` returns the current guide, and the `socratic_tutor` and `study_lesson` prompts point to it). There are no local skills to install or update: improvements reach every chat on its next call.
+| Tool | What it does |
+| - | - |
+| `list_studies` | Lists your studies and how many items are due |
+| `get_study_map` | Shows a study's units, concepts and your mastery of each |
+| `get_due_items` | Lists the recall items due now |
+| `create_study` | Creates a study, with planned units if you want them |
+| `create_unit` | Adds a unit to a study |
+| `add_concept` | Saves a concept with 1 to 4 recall items |
+| `update_concept` | Changes a concept, or replaces its recall items |
+| `delete_concept` | Deletes a concept and its recall items |
+| `log_evidence` | Records what you understood or missed in a chat |
 
-## Quick Setup
+## What it connects to and what it sends
 
-### Claude.ai / Claude Desktop
-1. Open **Claude → Settings → Connectors**.
-2. Click **Add custom connector** and paste `https://app.golgy.xyz/mcp`.
-3. Sign in with your free Golgy account at [app.golgy.xyz](https://app.golgy.xyz).
+The plugin runs no code on your computer. It has no hooks, scripts or packages. It talks to one server, `app.golgy.xyz`, which is run by Golgy.
 
-### Claude Code (CLI)
+- **Sign-in:** the first time Claude uses a tool, you sign in to your own Golgy account in the browser (OAuth 2.1). There is no API key to paste.
+- **What is sent:** only what Claude passes to a tool, such as study titles, concept summaries, recall questions and answers, and short notes on what you understood. Your chats and files are not uploaded.
+- **What comes back:** your own study data, or an error saying what to fix in a call. The guidance Claude follows is in the skills in this repository, not fetched from the server.
+- **Privacy policy:** [golgy.xyz/privacy](https://golgy.xyz/privacy)
+
+To stop, disconnect Golgy in Claude's connector settings.
+
+## Try it
+
+- "Tutor me on the next concept in my Golgy biochemistry study."
+- "I finished lecture 3 of this playlist. Save what matters in Golgy."
+- "Quiz me on what's due in Golgy."
+
+## Use the connector without the plugin
+
+In Claude Code:
+
 ```bash
 claude mcp add --transport http golgy https://app.golgy.xyz/mcp
 ```
 
-### Cursor (`.cursor/mcp.json`)
-```json
-{
-  "mcpServers": {
-    "golgy": {
-      "url": "https://app.golgy.xyz/mcp"
-    }
-  }
-}
-```
+For Claude, ChatGPT, Gemini and Grok, follow the steps at [golgy.xyz/docs/mcp](https://golgy.xyz/docs/mcp).
 
-### ChatGPT
-Open **ChatGPT → Settings → Apps & Connectors** and create a custom MCP connector pointing to `https://app.golgy.xyz/mcp`.
+## Help
 
-### Claude Plugin Bundle
-Add this repository as a Claude Plugin Bundle (or submit via `https://claude.ai/directory/manage` → **Submit new → Plugin bundle**), then sign in to your free Golgy account at [app.golgy.xyz](https://app.golgy.xyz).
+Open an issue at [github.com/gabrycina/golgy-plugin/issues](https://github.com/gabrycina/golgy-plugin/issues).
