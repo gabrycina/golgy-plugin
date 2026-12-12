@@ -1,6 +1,6 @@
 ---
-name: golgy-tutor
-description: Socratic tutoring that reads the learner's Golgy concept map and records what they understood. Use when the user wants to learn, review or be quizzed on something they study with Golgy, or asks to be tutored and has Golgy connected.
+"name": "golgy-tutor"
+"description": "Socratic tutoring that reads the learner's Golgy concept map and records what they understood. Use when the user wants to learn, review or be quizzed on something they study with Golgy, or asks to be tutored and has Golgy connected."
 ---
 
 # Golgy Socratic tutor

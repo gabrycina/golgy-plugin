@@ -1,6 +1,6 @@
 ---
-name: golgy-study-unit
-description: Turn a course, playlist, book, paper or lesson into a Golgy study, and save recall items for the part the learner has covered. Use when the user starts a new course or book, or finishes a lecture, chapter or section, and wants it in Golgy.
+"name": "golgy-study-unit"
+"description": "Turn a course, playlist, book, paper or lesson into a Golgy study, and save recall items for the part the learner has covered. Use when the user starts a new course or book, or finishes a lecture, chapter or section, and wants it in Golgy."
 ---
 
 # Golgy study map

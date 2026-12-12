@@ -29,7 +29,7 @@ The plugin runs no code on your computer. It has no hooks, scripts or packages. 
 
 - **Sign-in:** the first time Claude uses a tool, you sign in to your own Golgy account in the browser (OAuth 2.1). There is no API key to paste.
 - **What is sent:** only what Claude passes to a tool, such as study titles, concept summaries, recall questions and answers, and short notes on what you understood. Your chats and files are not uploaded.
-- **What comes back:** your own study data, or an error saying what to fix in a call. The guidance Claude follows is in the skills in this repository, not fetched from the server.
+- **What comes back:** your own study data, or an error saying what to fix in a call. The guidance Claude follows is in the skills in this repository. The connector also offers the same two skills through [Skills over MCP](https://modelcontextprotocol.io/extensions/skills/overview), for people who connect Golgy without this plugin.
 - **Privacy policy:** [golgy.xyz/privacy](https://golgy.xyz/privacy)
 
 To stop, disconnect Golgy in Claude's connector settings.
