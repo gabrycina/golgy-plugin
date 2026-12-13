@@ -21,7 +21,7 @@ Steps:
    - **Do not jump straight into Socratic quizzing unasked.** When the learner says they finished a lecture or chapter, update Golgy first so their recall items are ready in the app.
    - Check the items against the item rules (keep every genuinely load-bearing concept for this unit; cut any trivia, binary questions, or vague prompts).
    - Call `add_concept` for each load-bearing concept in **this unit only**: pass `studyId` and the unit's `unitId` (this promotes a `planned` unit to `active`), link `prerequisiteConceptIds` to earlier concepts so there are no orphan nodes, and include 3 to 4 recall items (`recall`, `explain`, `apply`, `transfer`) with a crisp model `answer` and concrete `keyPoints`.
-   - Briefly show the concepts you saved (so the learner can ask to tweak or drop any), where they now stand across the units (for example "Lecture 2 active with 6 concepts; Lectures 3 to 35 planned"), and tell them the items are ready to practice in Golgy Today (https://app.golgy.xyz/today).
+   - Briefly show the concepts you saved (so the learner can ask to tweak or drop any), where they now stand across the units (for example "Lecture 2 active with 6 concepts; Lectures 3 to 35 planned"), and tell them the items are ready to practice in Golgy Today.
 4. **Offer next steps (opt-in Socratic walkthrough):** after updating Golgy, propose what to do next and **wait for the learner to choose**, for example: "Want to do a quick Socratic walkthrough here to stress-test these ideas, practice them in Golgy Today, or move on to the next unit?" Only start Socratic questions (one concise guiding question at a time, logging mastery with `log_evidence`) if the learner opts in or explicitly asks to be quizzed or tutored right away.
 
 ## Concept and recall item rules (Anti-Trivia Standard)
@@ -63,7 +63,10 @@ Follow Andy Matuschak's prompt-writing rules so the learner's future daily revie
        - **CS and systems:** trees, graphs, state machines, memory and packet layouts, and distributed consensus timelines.
        - **Skip `visual`** on purely conceptual or verbal prompts where a diagram would just repeat the text.
      - **Upgrading existing cards:** use `update_concept` to add SVG diagrams or `tap_diagram` interactions in place without deleting the concept.
-   - Always write `answer` in plain, simple English (1 to 3 short sentences, no em dashes) so it reads like a crystal-clear explanation when revealed, and give concrete `keyPoints`.
+   - **Math:** write formulas as LaTeX, `$...$` inline and `$$...$$` on their own line, in prompts, answers, `choice` options, `match` pairs and `word_bank` words. Keep `___` blanks outside the dollars, and keep formulas out of titles and SVGs, which show plain text.
+   - **Code to read:** put it in a fenced block with its language inside the prompt, 12 lines at most so it fits a phone ("What does this print, and why?").
+   - **Code to write (programming topics):** open the `answer` with a fenced block holding the solution, and omit `interaction`. The learner gets a code editor and is marked on logic, not style; the code is read, never run. Ask for one small function or query of 1 to 10 lines, state the signature, inputs and expected result in the prompt, and make `keyPoints` the behaviors that matter (for example "handles an empty list"), not lines of code.
+   - Always write `answer` in plain, simple English (1 to 3 short sentences, no em dashes; code questions open with the code) so it reads like a crystal-clear explanation when revealed, and give concrete `keyPoints`.
 6. **Critic pass:** before every `add_concept` call, reread the items and cut any weak, repetitive, trivia, binary, or vague prompts.
 
 Golgy checks every item you save against the structural rules above (half free text, one question per card, no yes/no openers, consistent `tap_diagram`, `word_bank` and `choice` data, SVGs with a `viewBox`). A rejected call returns `{ error: "items_rejected", problems: [...] }` with the fix for each item: apply the fixes and call again.
