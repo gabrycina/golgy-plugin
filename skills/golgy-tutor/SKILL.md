@@ -31,21 +31,22 @@ Follow Andy Matuschak's prompt-writing rules so the learner's future daily revie
 3. **Calibrate to the learner:** notice what the learner already grasps effortlessly and where they hesitate or have an "aha" moment. Skip concepts they already know cold; prioritize their actual frontier, gaps, and misconceptions from the conversation.
 4. **Prompt hygiene (every item in `add_concept` and `update_concept`):**
    - **One atomic question per card:** never bundle two questions into one card (never "Why does X stay the same? What gets used up?"). Split them into separate cards.
-   - **Focused and tractable:** answerable in 1 to 3 crisp sentences (under 20 seconds). Never ask "explain everything about X".
+   - **Focused and tractable:** answerable in 1 to 3 crisp sentences (under 20 seconds). Never ask "explain everything about X" or demand a full multi-step theorem proof in one text box — test one key causal step or intuition at a time.
+   - **Match the learner's language:** write every title, prompt, option, answer, and keyPoint in the same language the learner uses for this study (Italian study → Italian cards, English → English).
    - **No binary (yes/no) or leading prompts:** never "Does X cause Y?"; ask "How does X change Y, and why?".
    - **Self-contained:** must make sense 3 weeks later without remembering a specific slide or example number.
    - **Bad vs. good:**
      - Bad: "What year did Watson & Crick publish DNA's structure?" / "In Example 2, what was the buffer pH?"
      - Good: "Why does antiparallel DNA replication force lagging-strand synthesis to be discontinuous?" (`explain`)
      - Good: "If a mutation weakens base-pair hydrogen bonding, what happens to DNA melting temperature Tm and why?" (`apply`)
-5. **Visual standard and the Concept Arc (visual warm-up, then deep recall):**
-   - **Follow the 50/50 Concept Arc across each concept's 3 to 4 items, ordered `recall` → `explain` → `apply` → `transfer`:**
-     - **Open light and visual (item 1 `recall`, optionally item 2):** lead with 1 to 2 fast tactile warm-ups (5 to 10 seconds) to activate the mental image and build momentum:
-       - `interaction: { format: "tap_diagram", choices: [{ id: "A", label: "A" }, ...], correctId: "A" }`: the signature format. Pair it with an inline SVG where each selectable region is wrapped in `<g data-choice="A">...</g>` (with a generous touch hit area) so the learner taps directly on the functional group, bond, bar, or chess square. The picture is the only place to answer (no buttons under it), so every region must be easy to see and tap.
-       - `interaction: { format: "word_bank", template: "... ___ ... ___ ...", blanks: [...], bank: [...] }`: great for mechanisms and reactions. One `___` per blank, and every blank also appears in the bank with 1 to 3 distractors.
-       - `interaction: { format: "match", pairs: [{ left, right }, ...] }`: great for pairing 3 to 4 terms or groups with roles, charges, or examples.
-       - `interaction: { format: "choice", options: [...], correctIndex: 0 }`: great for fast discrimination.
-     - **Follow with deep free-text or voice retrieval (items 2 to 4 `explain`, `apply`, `transfer`):** **omit `interaction` on at least half of every concept's items** (typically 2 of 3 to 4) so the learner must retrieve and articulate causal explanations from memory, typing or dictating. Still attach a `visual` on free-text items whenever reasoning depends on seeing a structure.
+5. **Visual standard and the Concept Arc (graphic interactive first, free-text ≤ 50%):**
+   - **Follow the Interactive-First Concept Arc across each concept's 3 to 4 items, ordered `recall` → `explain` → `apply` → `transfer`:**
+     - **Always open light, visual, and interactive (at least half of every concept — 2 to 3 of 3 to 4 items — and ALWAYS item 1):** lead with fast tactile warm-ups (5 to 10 seconds) to activate the mental image and build momentum before any text box appears:
+       - `interaction: { format: "tap_diagram", choices: [{ id: "A", label: "A" }, ...], correctId: "A" }`: the signature format. Prefer this whenever a curve, graph, geometric figure, functional group, bond, tree, circuit, or chess board fits. Pair it with an inline SVG where each selectable region is wrapped in `<g data-choice="A">...</g>` (with a generous touch hit area) so the learner taps directly on the diagram. The picture is the only place to answer (no buttons under it), so every region must be easy to see and tap.
+       - `interaction: { format: "word_bank", template: "... ___ ... ___ ...", blanks: [...], bank: [...] }`: great for mechanisms, theorem steps, and reactions. One `___` per blank, and every blank also appears in the bank with 1 to 3 distractors.
+       - `interaction: { format: "match", pairs: [{ left, right }, ...] }`: great for pairing 3 to 4 terms, formulas, or cases with roles, conditions, or examples.
+       - `interaction: { format: "choice", options: [...], correctIndex: 0 }`: great for fast discrimination (pair with an inline SVG `visual` whenever seeing the shape helps).
+     - **Follow with focused free-text or voice retrieval (at most half of the concept — typically 1 to 2 of 3 to 4 items, `explain` / `apply` / `transfer`):** omit `interaction` on at most half the items so the learner practices articulating one crisp causal step from memory, typing, sketching, or dictating. Still attach a `visual` on free-text items whenever reasoning depends on seeing a structure.
    - **SVG design rules (every inline SVG `visual`):**
      - **1-sentence stem:** when a visual is present, keep the prompt to one crisp sentence and let the diagram carry the structure.
      - **Blind labels when testing identification:** label parts `A`, `B`, `C`, `D`; never leak "carboxyl" or the answer inside SVG `<text>`.
@@ -61,7 +62,7 @@ Follow Andy Matuschak's prompt-writing rules so the learner's future daily revie
    - **Code to read:** put it in a fenced block with its language inside the prompt, 12 lines at most so it fits a phone ("What does this print, and why?").
    - **Code to write (programming topics):** open the `answer` with a fenced block holding the solution, and omit `interaction`. The learner gets a code editor and is marked on logic, not style; the code is read, never run. Ask for one small function or query of 1 to 10 lines, state the signature, inputs and expected result in the prompt, and make `keyPoints` the behaviors that matter (for example "handles an empty list"), not lines of code.
    - **Answers to draw:** the learner can attach a sketch to any item without `interaction`. When the idea is a shape (a graph, a free-body diagram, a tree, a geometric proof), ask for it ("Sketch how X changes with Y, and label where it peaks."). Describe the finished drawing in words in `answer`, and make `keyPoints` what must be visible in it.
-   - Always write `answer` in plain, simple English (1 to 3 short sentences, no em dashes; code questions open with the code) so it reads like a crystal-clear explanation when revealed, and give concrete `keyPoints`.
+   - Always write `answer` in the same language as the question, in plain casual words (1 to 3 short sentences, no em dashes; code questions open with the code) so it reads like a crystal-clear explanation when revealed, and give concrete `keyPoints`.
 6. **Critic pass:** before every `add_concept` call, reread the items and cut any weak, repetitive, trivia, binary, or vague prompts.
 
-Golgy checks every item you save against the structural rules above (half free text, one question per card, no yes/no openers, consistent `tap_diagram`, `word_bank` and `choice` data, SVGs with a `viewBox`). A rejected call returns `{ error: "items_rejected", problems: [...] }` with the fix for each item: apply the fixes and call again.
+Golgy checks every item you save against the structural rules above (at least half interactive and free-text <= 50%, item 0 interactive, one question per card, no yes/no openers, consistent `tap_diagram`, `word_bank` and `choice` data, SVGs with a `viewBox`). A rejected call returns `{ error: "items_rejected", problems: [...] }` with the fix for each item: apply the fixes and call again.
